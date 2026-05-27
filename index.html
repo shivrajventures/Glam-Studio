@@ -1,1 +1,624 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glam Studio — Premium Salon & Spa, Lucknow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #B5475A;
+    --rose-light: #F9EEF0;
+    --rose-mid: #C95C70;
+    --gold: #C09B5A;
+    --gold-light: #FBF5EA;
+    --blush: #FDF0F3;
+    --dark: #1A0A0E;
+    --text: #3D1F28;
+    --muted: #9C7280;
+    --white: #FFFFFF;
+    --border: #EDD5DB;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; background: var(--blush); color: var(--text); overflow-x: hidden; }
 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,240,243,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 66px;
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--rose); letter-spacing: 1px; font-style: italic; }
+  .logo span { display: block; font-family: 'Jost', sans-serif; font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-style: normal; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  nav ul a:hover { color: var(--rose); }
+  .nav-cta {
+    background: var(--rose); color: white; padding: 10px 22px;
+    border-radius: 50px; text-decoration: none; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.5px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1A0A0E 0%, #3D1220 55%, #2A0D18 100%);
+    display: flex; align-items: center;
+    padding: 90px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-decor {
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(181,71,90,0.15);
+    pointer-events: none;
+  }
+  .hero-decor::before {
+    content: ''; position: absolute; inset: 60px; border-radius: 50%;
+    border: 1px solid rgba(192,155,90,0.12);
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before, .hero-tag::after { content: '—'; opacity: 0.5; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    color: white; line-height: 1.1; margin-bottom: 1.25rem; font-weight: 600;
+  }
+  .hero h1 em { color: #F4A7B9; font-style: italic; }
+  .hero p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.8; margin-bottom: 2.5rem; max-width: 420px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-rose {
+    background: var(--rose); color: white; padding: 14px 30px;
+    border-radius: 50px; text-decoration: none; font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.5px; transition: transform 0.2s, background 0.2s;
+  }
+  .btn-rose:hover { background: var(--rose-mid); transform: translateY(-2px); }
+  .btn-outline-light {
+    background: transparent; color: rgba(255,255,255,0.75); padding: 13px 30px;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 50px;
+    text-decoration: none; font-size: 0.85rem;
+    transition: border-color 0.2s;
+  }
+  .btn-outline-light:hover { border-color: var(--gold); color: var(--gold); }
+  /* Hero Visual */
+  .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .hv-card {
+    border-radius: 16px; padding: 1.5rem; text-align: center;
+    font-size: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .hv-card:nth-child(1) { background: rgba(181,71,90,0.15); grid-column: span 2; flex-direction: row; justify-content: center; gap: 1.5rem; font-size: 3rem; }
+  .hv-card:nth-child(2) { background: rgba(192,155,90,0.1); }
+  .hv-card:nth-child(3) { background: rgba(255,255,255,0.04); }
+  .hv-card p { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; font-family: 'Jost', sans-serif; }
+
+  /* OFFER STRIP */
+  .offer-strip {
+    background: var(--gold); color: white;
+    text-align: center; padding: 14px 5%;
+    font-size: 0.85rem; letter-spacing: 1px; font-weight: 500;
+  }
+  .offer-strip strong { font-weight: 600; }
+
+  /* SERVICES */
+  .services-section { padding: 90px 5%; background: white; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag { font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3vw, 3rem); color: var(--dark); line-height: 1.2; font-weight: 600; }
+  .section-title em { color: var(--rose); }
+  .section-sub { color: var(--muted); font-size: 0.9rem; line-height: 1.8; max-width: 480px; margin: 0.75rem auto 0; font-weight: 300; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .service-card {
+    border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(181,71,90,0.12); }
+  .service-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative;
+  }
+  .s1 { background: linear-gradient(135deg, #FFF0F5, #FFDDE8); }
+  .s2 { background: linear-gradient(135deg, #FFF8F0, #FFECD4); }
+  .s3 { background: linear-gradient(135deg, #F0F8FF, #DCEEFB); }
+  .s4 { background: linear-gradient(135deg, #F5F0FF, #E8D8FF); }
+  .s5 { background: linear-gradient(135deg, #F0FFF4, #C6F6D5); }
+  .s6 { background: linear-gradient(135deg, #FFFAF0, #FEF3C7); }
+  .price-tag {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--rose); color: white; font-size: 0.75rem; font-weight: 500;
+    padding: 4px 12px; border-radius: 50px;
+  }
+  .service-body { padding: 1.25rem 1.5rem; }
+  .service-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 0.4rem; font-weight: 600; }
+  .service-body p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; font-weight: 300; }
+  .service-footer { display: flex; align-items: center; justify-content: space-between; }
+  .duration { font-size: 0.775rem; color: var(--gold); font-weight: 500; }
+  .book-s-btn {
+    background: var(--rose-light); color: var(--rose); border: none;
+    padding: 7px 18px; border-radius: 50px; font-size: 0.78rem; font-weight: 500;
+    cursor: pointer; font-family: 'Jost', sans-serif; transition: all 0.2s;
+  }
+  .book-s-btn:hover { background: var(--rose); color: white; }
+
+  /* GALLERY */
+  .gallery-section { padding: 90px 5%; background: var(--blush); }
+  .gallery-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 200px 200px; gap: 1rem; max-width: 1000px; margin: 3rem auto 0; }
+  .gm { border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: transform 0.3s; cursor: pointer; }
+  .gm:hover { transform: scale(1.02); }
+  .gm1 { background: linear-gradient(135deg,#FFB7C5,#FF8FA3); grid-column: span 2; grid-row: span 2; font-size: 5rem; }
+  .gm2 { background: linear-gradient(135deg,#FFC3A0,#FF9671); }
+  .gm3 { background: linear-gradient(135deg,#D4BBFF,#B388FF); }
+  .gm4 { background: linear-gradient(135deg,#B9F6CA,#69F0AE); }
+  .gm5 { background: linear-gradient(135deg,#FFE082,#FFD740); }
+
+  /* PRICING */
+  .pricing-section { padding: 90px 5%; background: white; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto; }
+  .pricing-card {
+    border: 1.5px solid var(--border); border-radius: 20px; padding: 2rem; text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(181,71,90,0.1); }
+  .pricing-card.popular { border-color: var(--rose); border-width: 2px; }
+  .popular-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--rose); color: white; font-size: 0.72rem; font-weight: 500;
+    padding: 5px 18px; border-radius: 50px; letter-spacing: 1px; white-space: nowrap;
+  }
+  .pricing-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .pricing-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--dark); font-weight: 600; margin-bottom: 0.25rem; }
+  .pricing-card .tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 300; }
+  .pricing-amount { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--rose); font-weight: 600; line-height: 1; }
+  .pricing-amount sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; }
+  .pricing-period { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .pricing-features li { font-size: 0.85rem; color: var(--text); padding: 7px 0; border-bottom: 1px solid #F5E5E8; display: flex; align-items: center; gap: 8px; font-weight: 300; }
+  .pricing-features li::before { content: '✦'; color: var(--gold); font-size: 0.55rem; }
+  .pricing-btn {
+    display: block; padding: 12px; border-radius: 50px; text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; transition: all 0.2s;
+    border: 1.5px solid var(--rose); color: var(--rose);
+  }
+  .pricing-btn:hover, .pricing-card.popular .pricing-btn { background: var(--rose); color: white; }
+
+  /* TEAM */
+  .team-section { padding: 90px 5%; background: linear-gradient(180deg, #1A0A0E 0%, #2A0D18 100%); }
+  .team-section .section-tag { color: var(--gold); }
+  .team-section .section-title { color: white; }
+  .team-section .section-title em { color: #F4A7B9; }
+  .team-section .section-sub { color: rgba(255,255,255,0.45); }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 3rem auto 0; }
+  .team-card { text-align: center; }
+  .team-avatar {
+    width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+    border: 2px solid rgba(192,155,90,0.3);
+  }
+  .ta1 { background: linear-gradient(135deg,#FFB7C5,#FF8FA3); }
+  .ta2 { background: linear-gradient(135deg,#FFDDE8,#FFB3C6); }
+  .ta3 { background: linear-gradient(135deg,#FFC3A0,#FFAB91); }
+  .ta4 { background: linear-gradient(135deg,#D4BBFF,#B388FF); }
+  .team-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: white; font-weight: 600; }
+  .team-card .spec { font-size: 0.78rem; color: var(--gold); margin: 0.25rem 0 0.5rem; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; }
+  .team-card .exp { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+  /* TESTIMONIALS */
+  .reviews-section { padding: 90px 5%; background: var(--blush); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .review-card { background: white; border-radius: 18px; padding: 2rem; border: 1px solid var(--border); }
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 1rem; }
+  .review-card blockquote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--text); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .rev-av {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--rose);
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 600;
+  }
+  .rev-name { font-size: 0.875rem; font-weight: 500; color: var(--dark); }
+  .rev-sub { font-size: 0.75rem; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-section { padding: 90px 5%; background: white; }
+  .contact-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; color: var(--dark); font-weight: 600; margin-bottom: 0.75rem; }
+  .contact-left h2 em { color: var(--rose); }
+  .contact-left p { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 2rem; font-weight: 300; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+  .c-icon {
+    width: 42px; height: 42px; min-width: 42px; border-radius: 50%;
+    background: var(--rose-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .c-info strong { display: block; font-size: 0.875rem; font-weight: 500; color: var(--dark); margin-bottom: 0.2rem; }
+  .c-info p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+  .wa-book-btn {
+    display: inline-block; background: var(--rose); color: white;
+    padding: 14px 32px; border-radius: 50px; text-decoration: none;
+    font-weight: 500; font-size: 0.9rem; margin-top: 1.5rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .wa-book-btn:hover { background: var(--rose-mid); transform: translateY(-2px); }
+  .contact-visual {
+    background: linear-gradient(160deg, #3D1220, #1A0A0E);
+    border-radius: 20px; padding: 2.5rem; color: white;
+  }
+  .contact-visual h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 0.5rem; font-weight: 600; color: white; }
+  .contact-visual p { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 2rem; font-weight: 300; }
+  .timing-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.85rem; }
+  .timing-row span { color: rgba(255,255,255,0.5); font-weight: 300; }
+  .timing-row strong { color: rgba(255,255,255,0.85); }
+  .location-badge {
+    margin-top: 2rem; background: rgba(192,155,90,0.15); border: 1px solid rgba(192,155,90,0.25);
+    border-radius: 12px; padding: 1.25rem; font-size: 0.85rem;
+    color: rgba(255,255,255,0.6); line-height: 1.7;
+  }
+  .location-badge strong { color: var(--gold); display: block; margin-bottom: 0.25rem; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.4); text-align: center; padding: 2.5rem 5%; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--rose); font-style: italic; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.82rem; line-height: 1.9; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin: 0.75rem 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* WA FLOAT */
+  .wa-float {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #25D366; color: white; width: 56px; height: 56px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    animation: wp 2s infinite;
+  }
+  @keyframes wp { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,0.7)} }
+
+  @media(max-width:768px){
+    nav ul{display:none}
+    .hero-inner{grid-template-columns:1fr}
+    .hero-visual{display:none}
+    .gallery-mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+    .gm1{grid-column:span 2;grid-row:span 1}
+    .gm5{display:none}
+    .contact-inner{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Glam Studio<span>Beauty · Spa · Wellness</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">💅 Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Premium Salon · Lucknow</div>
+      <h1>Look Beautiful,<br>Feel <em>Confident</em></h1>
+      <p>Lucknow's most loved premium salon. Expert stylists, luxury treatments, and a serene atmosphere — where every visit is an experience, not just a service.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-rose">✨ Explore Services</a>
+        <a href="#contact" class="btn-outline-light">Book Appointment →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card">💇‍♀️<span>✂️</span><p>Hair Styling</p></div>
+      <div class="hv-card">💆‍♀️<p>Spa & Massage</p></div>
+      <div class="hv-card">💅<p>Nail Art</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER STRIP -->
+<div class="offer-strip">🌟 <strong>New Client Offer:</strong> 20% off on your first visit — WhatsApp us to book &nbsp;|&nbsp; 🎁 Bridal packages starting ₹8,000</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">Our <em>Signature</em> Services</h2>
+    <p class="section-sub">From everyday grooming to bridal transformations — we offer a complete range of premium beauty services.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img s1"><span class="price-tag">From ₹500</span>✂️</div>
+      <div class="service-body">
+        <h3>Hair Styling & Cut</h3>
+        <p>Precision cuts, blowdry, smoothening, and hair spa treatments tailored to your face shape and personality.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 45–90 min</span>
+          <button class="book-s-btn" onclick="alert('Book Hair Styling\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img s2"><span class="price-tag">From ₹2,500</span>🎨</div>
+      <div class="service-body">
+        <h3>Hair Colour & Highlights</h3>
+        <p>Global colour, balayage, highlights, ombre — using premium Loreal & Schwarzkopf products only.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 2–4 hours</span>
+          <button class="book-s-btn" onclick="alert('Book Hair Colour\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img s3"><span class="price-tag">From ₹1,500</span>💆‍♀️</div>
+      <div class="service-body">
+        <h3>Facial & Skin Care</h3>
+        <p>Gold facial, fruit facial, hydrating facials, and advanced anti-aging treatments for glowing skin.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 60–90 min</span>
+          <button class="book-s-btn" onclick="alert('Book Facial\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img s4"><span class="price-tag">From ₹800</span>💅</div>
+      <div class="service-body">
+        <h3>Nail Art & Manicure</h3>
+        <p>Gel nails, acrylic extensions, nail art designs, manicure, and pedicure with premium products.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 45–75 min</span>
+          <button class="book-s-btn" onclick="alert('Book Nail Art\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img s5"><span class="price-tag">From ₹3,000</span>👰</div>
+      <div class="service-body">
+        <h3>Bridal Makeup</h3>
+        <p>Complete bridal packages — makeup, hair, mehndi coordination, pre-bridal treatments and trials.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 3–5 hours</span>
+          <button class="book-s-btn" onclick="alert('Book Bridal Package\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img s6"><span class="price-tag">From ₹1,200</span>🛁</div>
+      <div class="service-body">
+        <h3>Spa & Body Massage</h3>
+        <p>Swedish, deep-tissue, and Ayurvedic massage for full relaxation and body rejuvenation.</p>
+        <div class="service-footer">
+          <span class="duration">⏱ 60–90 min</span>
+          <button class="book-s-btn" onclick="alert('Book Spa\nWhatsApp: +91 98765 43210')">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Studio <em>Gallery</em></h2>
+    <p class="section-sub">A peek into the transformations we create — one look at a time.</p>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gm gm1">💇‍♀️</div>
+    <div class="gm gm2">💅</div>
+    <div class="gm gm3">💄</div>
+    <div class="gm gm4">🌸</div>
+    <div class="gm gm5">✨</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-header">
+    <div class="section-tag">Packages</div>
+    <h2 class="section-title">Simple <em>Pricing</em></h2>
+    <p class="section-sub">Transparent pricing, no hidden charges. Pick the package that suits you best.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-icon">🌿</div>
+      <h3>Refresh</h3>
+      <div class="tagline">Perfect for a quick glow-up</div>
+      <div class="pricing-amount"><sup>₹</sup>1,500</div>
+      <div class="pricing-period">per session</div>
+      <ul class="pricing-features">
+        <li>Haircut + Blowdry</li>
+        <li>Basic Facial</li>
+        <li>Eyebrow Threading</li>
+        <li>Lip Colour</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Book This Package</a>
+    </div>
+    <div class="pricing-card popular">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="pricing-icon">🌹</div>
+      <h3>Glamour</h3>
+      <div class="tagline">Full beauty treatment</div>
+      <div class="pricing-amount"><sup>₹</sup>3,500</div>
+      <div class="pricing-period">per session</div>
+      <ul class="pricing-features">
+        <li>Hair Colour / Highlights</li>
+        <li>Gold Facial + Head Massage</li>
+        <li>Manicure + Pedicure</li>
+        <li>Full Body Wax</li>
+        <li>Nail Art (basic)</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Book This Package</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-icon">👑</div>
+      <h3>Bridal</h3>
+      <div class="tagline">Your perfect wedding look</div>
+      <div class="pricing-amount"><sup>₹</sup>8,000</div>
+      <div class="pricing-period">full package</div>
+      <ul class="pricing-features">
+        <li>Bridal Makeup (HD)</li>
+        <li>Hair Styling + Setting</li>
+        <li>Pre-bridal Facial</li>
+        <li>Full Body Spa</li>
+        <li>Nail Art + Mehndi</li>
+        <li>Trial Session Included</li>
+      </ul>
+      <a href="#contact" class="pricing-btn">Book This Package</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-header">
+    <div class="section-tag">Our Artists</div>
+    <h2 class="section-title">Meet the <em>Team</em></h2>
+    <p class="section-sub">Trained, certified, and passionate beauty professionals who love what they do.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar ta1">👩‍🎨</div>
+      <h3>Priya Mehta</h3>
+      <div class="spec">Senior Stylist</div>
+      <div class="exp">10 years · Bridal Expert</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar ta2">💅</div>
+      <h3>Riya Gupta</h3>
+      <div class="spec">Nail Artist</div>
+      <div class="exp">6 years · Gel & Acrylic</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar ta3">✂️</div>
+      <h3>Sunita Rawat</h3>
+      <div class="spec">Hair Colourist</div>
+      <div class="exp">8 years · Loreal Certified</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar ta4">🌸</div>
+      <h3>Divya Sharma</h3>
+      <div class="spec">Skin & Spa Therapist</div>
+      <div class="exp">7 years · VLCC Trained</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="section-header">
+    <div class="section-tag">Client Love</div>
+    <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"Got my bridal makeup done here and it was absolutely flawless. Priya di understood exactly what I wanted. The trial session was very helpful. Highly recommend to every bride!"</blockquote>
+      <div class="reviewer">
+        <div class="rev-av">NS</div>
+        <div>
+          <div class="rev-name">Neha Srivastava</div>
+          <div class="rev-sub">Hazratganj, Lucknow · Google Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"Best salon in Gomti Nagar! The Glamour package is totally worth the money. Hair colour, facial, manicure — everything done perfectly in one visit. Very hygienic and professional."</blockquote>
+      <div class="reviewer">
+        <div class="rev-av">AK</div>
+        <div>
+          <div class="rev-name">Anjali Kapoor</div>
+          <div class="rev-sub">Gomti Nagar, Lucknow · Justdial</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <blockquote>"The spa session here is pure bliss. Divya is an amazing therapist — I walked in stressed and walked out completely refreshed. The ambiance is so calming and luxurious."</blockquote>
+      <div class="reviewer">
+        <div class="rev-av">RS</div>
+        <div>
+          <div class="rev-name">Rashmi Singh</div>
+          <div class="rev-sub">Indira Nagar, Lucknow · Instagram</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-tag">Book Your Visit</div>
+      <h2><em>Visit Us</em> in Lucknow</h2>
+      <p>Walk in anytime or book in advance via WhatsApp for a guaranteed slot. We are located in the heart of Gomti Nagar.</p>
+      <div class="contact-detail">
+        <div class="c-icon">📍</div>
+        <div class="c-info"><strong>Address</strong><p>Shop 7, Sahara Plaza, Viram Khand,<br>Gomti Nagar, Lucknow — 226010</p></div>
+      </div>
+      <div class="contact-detail">
+        <div class="c-icon">📞</div>
+        <div class="c-info"><strong>Phone & WhatsApp</strong><p>+91 98765 43210<br>+91 75213 86420</p></div>
+      </div>
+      <div class="contact-detail">
+        <div class="c-icon">📸</div>
+        <div class="c-info"><strong>Instagram</strong><p>@glamstudio_lucknow<br>Follow for daily looks & offers</p></div>
+      </div>
+      <a href="https://wa.me/919876543210" class="wa-book-btn">💬 Book on WhatsApp</a>
+    </div>
+    <div class="contact-visual">
+      <h3>Opening Hours</h3>
+      <p>We're open all week — just book your slot!</p>
+      <div class="timing-row"><span>Monday – Friday</span><strong>10:00 AM – 8:00 PM</strong></div>
+      <div class="timing-row"><span>Saturday</span><strong>9:00 AM – 9:00 PM</strong></div>
+      <div class="timing-row"><span>Sunday</span><strong>10:00 AM – 6:00 PM</strong></div>
+      <div class="timing-row" style="border:none"><span>Public Holidays</span><strong>By Appointment</strong></div>
+      <div class="location-badge">
+        <strong>📍 Location</strong>
+        Sahara Plaza, Viram Khand, Gomti Nagar, Lucknow<br>
+        Near Centrestage Mall · Easy Parking Available
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Glam Studio</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>📍 Gomti Nagar, Lucknow &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; 🕐 Mon–Fri: 10 AM – 8 PM</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.4;">© 2025 Glam Studio · All rights reserved · Website by Shivam Bharti — shivrajventures.github.io</p>
+</footer>
+
+<a href="https://wa.me/919876543210" class="wa-float">💬</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+</script>
+</body>
+</html>
